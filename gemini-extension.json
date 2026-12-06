@@ -1,7 +1,7 @@
 {
   "name": "miramo",
-  "version": "0.5.0",
-  "description": "French rental law and calculators for tenants and landlords: rent caps, notices, deposits, leases.",
+  "version": "0.6.0",
+  "description": "Search Miramo's rental listings in Île-de-France and French rental law: rent caps, zones, notices, deposits, leases.",
   "mcpServers": {
     "miramo": {
       "httpUrl": "https://mcp.miramo.fr/mcp"

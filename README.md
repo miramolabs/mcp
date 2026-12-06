@@ -7,9 +7,9 @@
 
 **En français** : [documentation du serveur sur miramo.fr](https://www.miramo.fr/outils/mcp/developpeurs)
 
-French rental law and calculators for tenants and landlords: rent caps, notices, deposits, leases.
+Search Miramo's rental listings in Île-de-France and French rental law: rent caps, zones, notices, deposits, leases.
 
-Miramo is a hosted, read-only MCP server. It answers rental questions in France from the official texts: the prefectoral orders that cap rents, the official lists of tense and ABC zones, the airport noise maps of the French civil aviation authority, the official lease model, the 1989 rental law, the decency decree and its energy performance calendar, the civil and tax codes, Action Logement's Visale rules, and the Banque de France average loan rate. It also finds the articles of Miramo's blog that answer a question. It is free, needs no account or API key, and has nothing to install: you add one address to your agent.
+Miramo is a hosted, read-only MCP server. It answers rental questions in France from the official texts: the prefectoral orders that cap rents, the official lists of tense and ABC zones, the airport noise maps of the French civil aviation authority, the official lease model, the 1989 rental law, the decency decree and its energy performance calendar, the civil and tax codes, Action Logement's Visale rules, and the Banque de France average loan rate. It also finds the articles of Miramo's blog that answer a question, and the homes to let on Miramo in Île-de-France. It is free, needs no account or API key, and has nothing to install: you add one address to your agent.
 
 ```
 https://mcp.miramo.fr/mcp
@@ -31,6 +31,7 @@ Transport: Streamable HTTP. Authentication: none.
 - **Rent and charges**: the highest rent between two tenants, the rent of an incomplete month, the rent an income allows, the rent revision freeze of F and G dwellings, the recoverable charges, the yearly regularization, the waste collection tax.
 - **Rent index and revision**: the rent reference index (IRL) of a quarter, and how much a rent may rise at its yearly revision.
 - **Advertised rent**: the estimated advertised rent of a typical dwelling in a town.
+- **Rental listings**: the homes to let on Miramo in Île-de-France, by place, rent, surface, number of rooms and furnished or not, each with its link, and the list page of miramo.fr closest to the search. These are Miramo's listings only, not the whole rental market.
 - **Housing benefit**: an estimate of the monthly housing benefit (APL, ALS or ALF) for a rent and a household, computed with OpenFisca on Miramo's own server.
 - **Tenant file**: the documents a landlord may ask an applicant and a guarantor for, from the decree's list.
 - **The address**: the urban plan zone at an address, whether it sits in a principal residence sector, the housing contacts of the town and its département, the local tax rates of the town.
@@ -42,7 +43,7 @@ Every answer gives its source, the date it came into force and its end date when
 
 ## Tools
 
-All 37 tools are read-only. Their texts are in French, and each answer also comes as structured content.
+All 38 tools are read-only. Their texts are in French, and each answer also comes as structured content.
 
 ### Rent
 
@@ -86,6 +87,7 @@ All 37 tools are read-only. Their texts are in French, and each answer also come
 | `check_principal_residence_sector` | `address` | Whether the address sits in a sector the urban plan keeps for principal residences. |
 | `lookup_dpe` | `dpeNumber` | What ADEME publishes under a DPE number: class, consumption, emissions, dates and address, without its free-text fields. |
 | `lookup_local_tax_rates` | `address`, `commune`, `inseeCode` | The local tax rates of the town, from the Ministry of the Economy's open data. |
+| `search_rental_listings` | `place`, `inseeCode`, `maxRentWithCharges`, `minSurfaceSqm`, `roomType`, `furnished`, `sort` | Up to ten listings online on Miramo in Île-de-France (title, neighbourhood or town, rent with charges, surface, rooms, furnished or not, link), the number found, and the link of the closest list page on miramo.fr. |
 
 ### Charges
 
@@ -111,7 +113,7 @@ All 37 tools are read-only. Their texts are in French, and each answer also come
 | --- | --- | --- |
 | `search_blog_articles` | `query` | Up to ten articles of Miramo's blog on the question, with their publication day and link. |
 
-23 prompts, for the agents that list them as shortcuts, each writing a question for one tool:
+24 prompts, for the agents that list them as shortcuts, each writing a question for one tool:
 
 - `prepare_lease` (Préparer un bail)
 - `calculate_waste_tax_share` (Calculer la taxe des ordures)
@@ -130,12 +132,13 @@ All 37 tools are read-only. Their texts are in French, and each answer also come
 - `calculate_deposit_return` (Calculer le délai pour rendre le dépôt)
 - `calculate_living_area` (Calculer une surface habitable)
 - `check_dpe_rental_ban` (Vérifier si le DPE interdit la location)
-- `check_rent_guarantee_eligibility` (Vérifier un dossier pour Visale ou GLI)
+- `check_rent_guarantee_eligibility` (Vérifier l'accès à Visale ou à une GLI)
 - `calculate_loan_payment` (Calculer les mensualités d'un prêt)
 - `calculate_borrowing_capacity` (Calculer sa capacité d'emprunt)
 - `compare_property_income_tax_regimes` (Comparer micro-foncier et réel)
 - `compare_self_management_and_agency` (Comparer gestion directe et agence)
 - `search_blog_articles` (Chercher un article du blog)
+- `search_rental_listings` (Chercher un logement à louer)
 
 ## Add it to your agent
 
@@ -199,6 +202,7 @@ Add a remote MCP server at `https://mcp.miramo.fr/mcp`, over Streamable HTTP, wi
 - "What is the maximum rent for an unfurnished two-room flat of 45 m² at 14 rue Oberkampf in Paris, built in 1975?"
 - "Is Montreuil (93) in a tense zone? What does it change for my tenant's notice?"
 - "Prepare an unfurnished lease for that flat, at 1,200 € a month plus 80 € of charges, starting on 1 December."
+- "Which furnished two-room flats are to let on Miramo in Paris 11e for 1,500 € a month at most, charges included?"
 
 ## Limits
 
@@ -207,6 +211,7 @@ Add a remote MCP server at `https://mcp.miramo.fr/mcp`, over Streamable HTTP, wi
 - In Bordeaux and the Basque Country, the orders set different rents for a house and for a flat: without `propertyType` (`house` or `apartment`), `lookup_reference_rent` gives no rent there. In Bordeaux, Miramo holds the rent table for flats only: for a house, the answer gives no figure.
 - For a few Basque Country addresses on the line between two zones, the answer gives the rents of both zones and no single cap (`zone_boundary`), and points to annex 2 of the order.
 - In the French overseas collectivities other than Guadeloupe, Martinique, French Guiana, La Réunion and Mayotte, the tense zone, rent control perimeter and notice tools answer `not_settled`: Miramo has not checked the rules that apply there.
+- `search_rental_listings` searches Miramo's own listings in Île-de-France, not the whole rental market, and lists ten at most. Listings that already have 10 applications are counted apart and not listed, and nothing says whether a listing is a room in a flatshare.
 - It gives general information from the official texts, not legal advice.
 - The lease tool prepares a draft and nothing more, and every calculation is an estimate from the figures given: the server signs nothing, sends nothing and touches no account.
 - Up to 60 tool calls a minute per IP address, and 10 a minute for `calculate_housing_benefit`. Past that, the server answers `429` with `Retry-After`.
@@ -214,7 +219,7 @@ Add a remote MCP server at `https://mcp.miramo.fr/mcp`, over Streamable HTTP, wi
 
 ## Privacy
 
-The server reads and never writes. It sends a public service only what its reading needs (an address to IGN's geocoder, a DPE number to ADEME, a town code to the tax and contact directories), never the caller's IP address. No tool asks for a name, an email address or a phone number, and the server does not keep what it receives. Details, in French: section 3.7 of [Miramo's privacy policy](https://www.miramo.fr/politique-de-confidentialite#3-7).
+The server reads and never writes. It sends a public service only what its reading needs (an address to IGN's geocoder, a DPE number to ADEME, a town code to the tax and contact directories), never the caller's IP address. To search listings, it downloads the public listings file of miramo.fr and searches it itself: the search never reaches the site. No tool asks for a name, an email address or a phone number, and the server does not keep what it receives. Details, in French: section 3.7 of [Miramo's privacy policy](https://www.miramo.fr/politique-de-confidentialite#3-7).
 
 ## Links
 

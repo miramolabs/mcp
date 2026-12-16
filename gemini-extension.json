@@ -1,6 +1,6 @@
 {
   "name": "miramo",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Search Miramo's rental listings in Île-de-France and French rental law: rent caps, zones, notices, deposits, leases.",
   "mcpServers": {
     "miramo": {
